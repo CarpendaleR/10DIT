@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Binary Blackout: The Escape Room</title>
+
+    <link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css">
+    <script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+
+    <style>
+        body { background-color: #000; color: #0f0; font-family: 'Courier New', Courier, monospace; padding: 20px; }
+        #output { white-space: pre-wrap; margin-bottom: 20px; border: 1px solid #0f0; padding: 15px; min-height: 300px; }
+        input { background: #000; border: 1px solid #0f0; color: #0f0; padding: 10px; width: 80%; }
+        button { background: #0f0; color: #000; border: none; padding: 10px 20px; cursor: pointer; font-weight: bold; }
+        button:hover { background: #0a0; }
+    </style>
+</head>
+<body>
+
+    <h1>> SYSTEM_OVERRIDE_TERMINAL</h1>
+    <div id="output">Initializing...</div>
+
+    <div id="input-area">
+        <input type="text" id="user-input" placeholder="Type answer here..." autofocus>
+        <button id="submit-btn" py-click="process_input">SUBMIT</button>
+    </div>
+
+    <script type="py">
+        from pyscript import display, document
+        import time
+
+        # Game State
+        level = 1
+
+        def log(message, clear=False):
+            output_div = document.querySelector("#output")
+            if clear:
+                output_div.innerText = message + "\n"
+            else:
+                output_div.innerText += message + "\n"
+
+        def process_input(event):
+            global level
+            user_val = document.querySelector("#user-input").value.strip()
+            document.querySelector("#user-input").value = "" # Clear input
+
+            if level == 1:
+                if user_val == "10-20-07-50":
+                    log("✅ CORRECT. Vault pressure equalizing... door open.")
+                    level = 2
+                    show_level_2()
+                else:
+                    log("❌ INVALID CODE. Keypad flashes red. Try again.")
+
+            elif level == 2:
+                if user_val.strip() == "BEAM":
+                    log("✅ IDENTITY VERIFIED. Accessing Mainframe...")
+                    level = 3
+                    show_level_3()
+                else:
+                    log("❌ ACCESS DENIED. Character mismatch. Check your ASCII table.")
+
+            elif level == 3:
+                # Expecting two binary strings separated by a space or comma
+                if "01000111" in user_val and "01001111" in user_val:
+                    log("\n" + "="*40)
+                    log("CRITICAL SUCCESS! WI-FI RESTORED.")
+                    log("The rogue AI has been quarantined. Well done, Agent.")
+                    log("="*40)
+                    document.querySelector("#input-area").style.display = "none"
+                else:
+                    log("❌ SYNTAX ERROR. The binary string is incorrect. System deletion at 80%...")
+
+        def show_level_1():
+            log("[LEVEL 1: THE BINARY VAULT]", True)
+            log("Convert these 8-bit strings to Decimal for the code:")
+            log("A: 00001010 | B: 00010100 | C: 00000111 | D: 00110010")
+            log("Format: 00-00-00-00")
+
+        def show_level_2():
+            log("\n[LEVEL 2: THE ASCII FREQUENCY]")
+            log("The server requests a 4-letter Authentication Key.")
+            log("Decrypt these Decimal values: 66 | 69 | 65 | 77")
+
+        def show_level_3():
+            log("\n[LEVEL 3: THE FINAL OVERRIDE]")
+            log("Type 'GO' in 8-bit binary (G=71, O=79).")
+            log("Enter both separated by a space.")
+
+        # Start game
+        show_level_1()
+    </script>
+</body>
+</html>
